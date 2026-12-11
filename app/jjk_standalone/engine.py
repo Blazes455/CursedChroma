@@ -122,6 +122,7 @@ class JJKHardwareEngine:
             dispatch_mouse_fn=self._dispatch_mouse_color,
             get_thermal_temp_fn=lambda src: self._telemetry_monitor.get_thermal_temp(src),
             get_audio_multipliers_fn=lambda: audio_reactive.get_hardware_multipliers(),
+            get_audio_spectrum_fn=lambda: (audio_reactive.get_peaks(), audio_reactive.bass, audio_reactive.get_beat_pulse()),
         )
         self._oled = OledService(
             get_state_fn=self._get_oled_state,
@@ -812,6 +813,10 @@ class JJKHardwareEngine:
                 self._dispatch_audio_reactive_state(False)
         return state
 
+    def get_audio_reactive_status(self) -> Dict[str, Any]:
+        """Returns live FFT levels, beat pulse, active capture endpoint, and diagnostics."""
+        return audio_reactive.get_status()
+
     def set_oled_mode(self, mode: str):
         if mode not in self.VALID_OLED_MODES:
             return
@@ -870,6 +875,10 @@ class JJKHardwareEngine:
                     "g": max(0, min(255, int(secondary[1]))),
                     "b": max(0, min(255, int(secondary[2]))),
                 }
+        if mode == "audio_reactive":
+            self._dispatch_audio_reactive_state(True)
+        elif not self.audio_reactive_enabled and self.oled_mode != "graphic_eq":
+            self._dispatch_audio_reactive_state(False)
         self._effects.wake()
         self.save_settings()
 

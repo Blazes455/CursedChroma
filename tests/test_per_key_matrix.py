@@ -49,6 +49,28 @@ class TestPerKeyMatrix(unittest.TestCase):
             )
             self.assertEqual(len(bmp), MATRIX_SIZE)
 
+    def test_audio_spectrum_bitmap(self):
+        peaks = [0.5] * 16
+        bmp = SteelSeriesMatrixMapper.build_audio_spectrum_bitmap(
+            peaks,
+            255, 0, 80,
+            sec_r=0, sec_g=240, sec_b=255,
+            bass=0.45,
+            beat_pulse=0.35,
+            brightness_scale=1.0,
+        )
+        self.assertEqual(len(bmp), MATRIX_SIZE)
+        for px in bmp:
+            self.assertEqual(len(px), 3)
+            for c in px:
+                self.assertGreaterEqual(c, 0)
+                self.assertLessEqual(c, 255)
+
+        # Row 5 (bottom) should be brighter than unlit row 0 (top) at mid-level 0.5
+        bottom_sum = sum(bmp[5 * 22 + 10])
+        top_sum = sum(bmp[0 * 22 + 10])
+        self.assertGreater(bottom_sum, top_sum)
+
 
 if __name__ == "__main__":
     unittest.main()

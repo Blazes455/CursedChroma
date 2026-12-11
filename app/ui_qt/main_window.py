@@ -579,15 +579,34 @@ class CursedChromaWindow(QMainWindow):
                 self._last_tel_sync = now
                 self.studio_drawer.sync_telemetry(self.engine.get_telemetry_stats(min_interval=0.5))
 
+        aud_status = self.engine.get_audio_reactive_status()
+        aud_active = bool(self.engine.audio_reactive_enabled or self.engine.mode == "audio_reactive")
+        aud_levels = (
+            float(aud_status.get("bass", 0.0)),
+            float(aud_status.get("mid", 0.0)),
+            float(aud_status.get("high", 0.0)),
+        )
+        aud_beat = float(aud_status.get("beat_pulse", 0.0))
+        if aud_status.get("last_error"):
+            aud_tip = f"Music Sync ({aud_status.get('device_name', 'Fallback')}: {aud_status['last_error']})"
+        elif aud_active:
+            sig = "Signal Active" if aud_status.get("signal_active") else "Waiting for audio..."
+            aud_tip = f"Music Sync: {aud_status.get('device_name', 'Loopback')} — {sig}"
+        else:
+            aud_tip = "Enable real-time WASAPI Music Sync (Keyboard 22x6 EQ + Beat Surge + OLED Bars)"
+
         self.bottom_dock.sync_state(
             brightness=self.engine.brightness,
             speed=self.engine.speed,
             audio_enabled=self.engine.audio_enabled,
             audio_volume=self.engine.audio_volume,
-            audio_reactive_on=self.engine.audio_reactive_enabled,
+            audio_reactive_on=aud_active,
             studio_open=self.studio_drawer.isVisible(),
             close_to_tray=self.engine.close_to_tray,
             power=self.engine.power,
             accent_hex=accent,
             secondary_hex=secondary,
+            audio_levels=aud_levels,
+            audio_beat=aud_beat,
+            audio_tooltip=aud_tip,
         )

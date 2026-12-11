@@ -286,6 +286,7 @@ class EffectsWorker:
         dispatch_mouse_fn: Callable[[Tuple[int, int, int]], bool],
         get_thermal_temp_fn: Callable[[str], float],
         get_audio_multipliers_fn: Callable[[], Tuple[float, float, float]],
+        get_audio_spectrum_fn: Optional[Callable[[], Tuple[List[float], float, float]]] = None,
     ):
         self._get_state = get_state_fn
         self._get_devices = get_devices_fn
@@ -294,6 +295,7 @@ class EffectsWorker:
         self._dispatch_mouse = dispatch_mouse_fn
         self._get_thermal_temp = get_thermal_temp_fn
         self._get_audio_mults = get_audio_multipliers_fn
+        self._get_audio_spectrum = get_audio_spectrum_fn or (lambda: ([0.0] * 16, 0.0, 0.0))
 
         self._stop = False
         self._wake_event = threading.Event()
@@ -419,8 +421,16 @@ class EffectsWorker:
         audio_on = bool(st.get("audio_reactive_enabled", False) or mode == "audio_reactive")
         if audio_on:
             m_a, m_b, m_p = self._get_audio_mults()
+            peaks, aud_bass, beat_pulse = self._get_audio_spectrum()
+            if beat_pulse > 0.02:
+                surge_a = min(0.82, beat_pulse * 0.72)
+                surge_b = min(0.85, beat_pulse * 0.78)
+                za = lerp_rgb_oklab_int(za, c2, surge_a)
+                zb = lerp_rgb_oklab_int(zb, (255, 255, 255) if beat_pulse > 0.65 else c1, surge_b)
+                zp = lerp_rgb_oklab_int(zp, c2, min(0.90, beat_pulse * 0.85))
         else:
             m_a, m_b, m_p = (1.0, 1.0, 1.0)
+            peaks, aud_bass, beat_pulse = ([0.0] * 16, 0.0, 0.0)
 
         def _scale(rgb: Tuple[int, int, int], factor: float) -> Tuple[int, int, int]:
             return (
@@ -452,7 +462,10 @@ class EffectsWorker:
                 eff_mode = mode
                 eff_c1, eff_c2 = c1, c2
                 eff_phase = self._phase
-                eff_bright = bright * cap * (m_p if ov["zone"] == "peripheral" else (m_b if ov["zone"] == "zone_b" else m_a))
+                eff_mult = m_p if ov["zone"] == "peripheral" else (m_b if ov["zone"] == "zone_b" else m_a)
+                eff_bright = bright * cap * eff_mult
+                dev_audio_active = audio_on
+                eff_raw_bright = bright * cap
             else:
                 d_c1 = (ov["color"]["r"], ov["color"]["g"], ov["color"]["b"])
                 d_c2 = (ov["secondary_color"]["r"], ov["secondary_color"]["g"], ov["secondary_color"]["b"])
@@ -462,16 +475,35 @@ class EffectsWorker:
                     ov["mode"], eff_phase, d_c1, d_c2, temp_c=temp_c, thermal_bounds=t_bounds
                 )
                 d_bright = max(0.0, min(1.0, float(ov["brightness"]) / 100.0)) * bright * cap
-                dev_rgb = _scale(d_za, d_bright)
+                dev_audio_active = (ov["mode"] == "audio_reactive")
+                if dev_audio_active:
+                    d_za = lerp_rgb_oklab_int(d_za, d_c2, min(0.85, beat_pulse * 0.78)) if beat_pulse > 0.02 else d_za
+                    dev_rgb = _scale(d_za, d_bright * m_a)
+                else:
+                    dev_rgb = _scale(d_za, d_bright)
                 eff_mode = ov["mode"]
                 eff_c1, eff_c2 = d_c1, d_c2
                 eff_bright = d_bright
+                eff_raw_bright = d_bright
 
             self.device_live_colors[dev.id] = dev_rgb
             out_rgb = remap_rgb(*dev_rgb, order=ov["channel_order"])
 
             if dev.id == "steelseries_keyboard":
-                if ov["follow_preset"] and eff_mode in JJK_PRESETS or eff_mode in (
+                if dev_audio_active:
+                    bmp = SteelSeriesMatrixMapper.build_audio_spectrum_bitmap(
+                        peaks,
+                        *eff_c1,
+                        sec_r=eff_c2[0],
+                        sec_g=eff_c2[1],
+                        sec_b=eff_c2[2],
+                        bass=aud_bass,
+                        beat_pulse=beat_pulse,
+                        brightness_scale=eff_raw_bright,
+                    )
+                    if ov["channel_order"] != "RGB":
+                        bmp = [list(remap_rgb(px[0], px[1], px[2], order=ov["channel_order"])) for px in bmp]
+                elif ov["follow_preset"] and eff_mode in JJK_PRESETS or eff_mode in (
                     "unlimited_void", "malevolent_shrine", "hollow_purple", "black_flash",
                     "domain_clash", "divergent_fist", "chimera_shadow", "idle_death_gamble",
                     "frieren_zoltraak", "frieren_barrier", "frieren_flowers", "frieren_stealth",

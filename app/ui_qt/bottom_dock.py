@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Optional
 
 from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -14,6 +15,66 @@ from PySide6.QtWidgets import (
 )
 
 from app.ui_qt.theme import GlowSlider
+
+
+class AudioVuWidget(QWidget):
+    """Compact 3-band (Bass / Mid / High) live equalizer indicator beside Music Sync."""
+
+    def __init__(self, parent: Optional[QWidget] = None):
+        super().__init__(parent)
+        self.setFixedSize(22, 22)
+        self._levels = (0.0, 0.0, 0.0)
+        self._beat = 0.0
+        self._active = False
+        self._accent = QColor("#A855F7")
+        self._secondary = QColor("#00F0FF")
+
+    def set_levels(
+        self,
+        levels: tuple[float, float, float],
+        beat: float = 0.0,
+        active: bool = False,
+        accent_hex: str = "#A855F7",
+        secondary_hex: str = "#00F0FF",
+    ):
+        b = max(0.0, min(1.0, float(levels[0]))) if levels else 0.0
+        m = max(0.0, min(1.0, float(levels[1]))) if levels and len(levels) > 1 else 0.0
+        h = max(0.0, min(1.0, float(levels[2]))) if levels and len(levels) > 2 else 0.0
+        bt = max(0.0, min(1.0, float(beat)))
+        new_state = (round(b, 2), round(m, 2), round(h, 2), round(bt, 2), bool(active), accent_hex, secondary_hex)
+        old_state = getattr(self, "_last_paint_state", None)
+        if new_state == old_state:
+            return
+        self._last_paint_state = new_state
+        self._levels = (b, m, h)
+        self._beat = bt
+        self._active = bool(active)
+        self._accent = QColor(accent_hex)
+        self._secondary = QColor(secondary_hex)
+        self.update()
+
+    def paintEvent(self, _event):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing, False)
+        p.fillRect(self.rect(), QColor(12, 16, 26, 200))
+        p.setPen(QColor(45, 55, 78))
+        p.drawRect(0, 0, self.width() - 1, self.height() - 1)
+
+        bars = self._levels
+        for i, lvl in enumerate(bars):
+            x = 3 + i * 6
+            w = 4
+            if self._active:
+                h = max(2, int(round(lvl * (self.height() - 6))))
+                col = self._secondary if i == 2 else self._accent
+                if self._beat > 0.38 and i == 0:
+                    col = QColor("#FFFFFF")
+            else:
+                h = 2
+                col = QColor(72, 85, 108)
+            y = (self.height() - 3) - h
+            p.fillRect(x, y, w, h, col)
+        p.end()
 
 
 class BottomDockWidget(QFrame):
@@ -77,12 +138,16 @@ class BottomDockWidget(QFrame):
 
         row.addStretch()
 
-        # Feature toggles
+        # Feature toggles + Live Audio VU Meter
         self.music_btn = QPushButton("🎵 Music Sync")
         self.music_btn.setCheckable(True)
         self.music_btn.setFixedHeight(28)
         self.music_btn.clicked.connect(self.audio_reactive_toggled.emit)
         row.addWidget(self.music_btn)
+
+        self.vu_meter = AudioVuWidget(self)
+        self.vu_meter.setToolTip("Live Bass / Mid / High audio reactive level meter")
+        row.addWidget(self.vu_meter)
 
         self.studio_btn = QPushButton("⚙ Studio")
         self.studio_btn.setCheckable(True)
@@ -133,6 +198,9 @@ class BottomDockWidget(QFrame):
         power: bool,
         accent_hex: str,
         secondary_hex: str,
+        audio_levels: tuple[float, float, float] = (0.0, 0.0, 0.0),
+        audio_beat: float = 0.0,
+        audio_tooltip: str = "",
     ):
         for sl in (self.bright_slider, self.speed_slider, self.vol_slider):
             sl.set_colors(accent_hex, secondary_hex)
@@ -154,6 +222,16 @@ class BottomDockWidget(QFrame):
         self.audio_btn.setChecked(audio_enabled)
         self.audio_btn.setText("🔊 SFX" if audio_enabled else "🔇 Muted")
         self.music_btn.setChecked(audio_reactive_on)
+        if audio_tooltip:
+            self.music_btn.setToolTip(audio_tooltip)
+            self.vu_meter.setToolTip(audio_tooltip)
+        self.vu_meter.set_levels(
+            audio_levels,
+            beat=audio_beat,
+            active=audio_reactive_on,
+            accent_hex=accent_hex,
+            secondary_hex=secondary_hex,
+        )
         self.studio_btn.setChecked(studio_open)
         self.tray_btn.setChecked(close_to_tray)
 

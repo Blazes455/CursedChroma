@@ -408,3 +408,60 @@ class SteelSeriesMatrixMapper:
             bitmap[idx] = [cr, cg, cb]
 
         return bitmap
+
+    @classmethod
+    def build_audio_spectrum_bitmap(
+        cls,
+        peaks: List[float],
+        r: int,
+        g: int,
+        b: int,
+        sec_r: int = 0,
+        sec_g: int = 240,
+        sec_b: int = 255,
+        bass: float = 0.0,
+        beat_pulse: float = 0.0,
+        brightness_scale: float = 1.0,
+    ) -> List[List[int]]:
+        """Maps live 16-band FFT spectrum into rising 22x6 equalizer bars + ambient beat glow across keys."""
+        bitmap = [[0, 0, 0] for _ in range(MATRIX_SIZE)]
+        src_peaks = [max(0.0, min(1.0, float(v))) for v in (peaks or [])[:16]]
+        if len(src_peaks) < 16:
+            src_peaks.extend([0.0] * (16 - len(src_peaks)))
+
+        # Linearly resample 16 logarithmic FFT bands across 22 keyboard columns
+        col_levels: List[float] = []
+        for col in range(MATRIX_COLS):
+            pos = (col / float(MATRIX_COLS - 1)) * 15.0
+            i0 = min(15, int(math.floor(pos)))
+            i1 = min(15, i0 + 1)
+            frac = pos - i0
+            col_levels.append(src_peaks[i0] * (1.0 - frac) + src_peaks[i1] * frac)
+
+        b_scale = max(0.0, min(1.0, float(brightness_scale)))
+        c_pri = (float(r) * b_scale, float(g) * b_scale, float(b) * b_scale)
+        c_sec = (float(sec_r) * b_scale, float(sec_g) * b_scale, float(sec_b) * b_scale)
+        c_white = (255.0 * b_scale, 255.0 * b_scale, 255.0 * b_scale)
+        pulse = max(0.0, min(1.0, float(beat_pulse)))
+        ambient_floor = min(0.32, 0.06 + 0.16 * max(float(bass), pulse))
+
+        for idx, row, col, _dist, _angle in _MATRIX_GEOM:
+            lvl = col_levels[col]
+            bar_h = lvl * float(MATRIX_ROWS)
+            row_from_bottom = float((MATRIX_ROWS - 1) - row)
+            fill_amt = max(0.0, min(1.0, bar_h - row_from_bottom))
+
+            if fill_amt > 0.01:
+                height_t = row_from_bottom / float(MATRIX_ROWS - 1)
+                bar_rgb = cls._mix_rgb(c_pri, c_sec, min(1.0, height_t * 0.85 + pulse * 0.25))
+                if pulse > 0.25 and height_t > 0.65:
+                    bar_rgb = cls._mix_rgb(bar_rgb, c_white, (pulse - 0.25) * 0.5)
+                cr, cg, cb = cls._mix_rgb((c_pri[0] * ambient_floor, c_pri[1] * ambient_floor, c_pri[2] * ambient_floor), bar_rgb, fill_amt)
+            else:
+                cr = max(0, min(255, int(round(c_pri[0] * ambient_floor))))
+                cg = max(0, min(255, int(round(c_pri[1] * ambient_floor))))
+                cb = max(0, min(255, int(round(c_pri[2] * ambient_floor))))
+            bitmap[idx] = [cr, cg, cb]
+
+        return bitmap
+

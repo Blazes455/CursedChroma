@@ -76,8 +76,8 @@ class OledService:
         if not preset:
             return None
         title = preset.get("name", "DOMAIN SEAL")
-        char = preset.get("character", "").split("•")[0].strip()
-        badge = preset.get("badge", "")
+        char = preset.get("oled_subtitle") or preset.get("character", "").split("•")[0].strip()
+        badge = preset.get("oled_badge") or preset.get("badge", "")
         kanji = preset.get("kanji", "")
         pid = preset.get("id", preset_id)
         return render_oled_domain_seal(title, char, badge, kanji, preset_id=pid, pulse_on=pulse_on)
@@ -103,7 +103,7 @@ class OledService:
             )
         elif mode == "graphic_eq":
             label = JJK_PRESETS.get(active, {}).get("name", "AUDIO SYNC")
-            self.last_oled_bitmap = render_oled_eq_bars([0.0] * 16, label=label[:13], t=time.perf_counter())
+            self.last_oled_bitmap = render_oled_eq_bars([0.0] * 16, label=label, t=time.perf_counter())
         self._wake.set()
 
     def trigger_preset_action_anim(
@@ -229,8 +229,8 @@ class OledService:
                         if eq_engine and not eq_engine.running:
                             eq_engine.start()
                         label = JJK_PRESETS.get(active_preset, {}).get("name", "AUDIO SYNC")
-                        peaks = list(eq_engine.peaks) if eq_engine else [0.0] * 16
-                        packed = render_oled_eq_bars(peaks, label=label[:13], t=anim_phase_t)
+                        peaks = eq_engine.get_peaks() if eq_engine else [0.0] * 16
+                        packed = render_oled_eq_bars(peaks, label=label, t=anim_phase_t)
                         self.last_oled_bitmap = packed
                         self._stream_bitmap(packed, False, None)
                         interval = 0.083

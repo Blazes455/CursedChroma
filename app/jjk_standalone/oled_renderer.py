@@ -39,6 +39,111 @@ _DIGIT_5X7: Dict[int, Tuple[str, ...]] = {
     9: ("01110", "10001", "10001", "01111", "00001", "00001", "01110"),
 }
 
+_FONT_5X7: Dict[str, Tuple[str, ...]] = {
+    " ": ("00", "00", "00", "00", "00", "00", "00"),
+    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "B": ("11110", "10001", "10001", "11110", "10001", "10001", "11110"),
+    "C": ("01110", "10001", "10000", "10000", "10000", "10001", "01110"),
+    "D": ("11100", "10010", "10001", "10001", "10001", "10010", "11100"),
+    "E": ("1111", "1000", "1000", "1110", "1000", "1000", "1111"),
+    "F": ("1111", "1000", "1000", "1110", "1000", "1000", "1000"),
+    "G": ("01110", "10001", "10000", "10111", "10001", "10001", "01110"),
+    "H": ("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "I": ("111", "010", "010", "010", "010", "010", "111"),
+    "J": ("0011", "0001", "0001", "0001", "1001", "1001", "0110"),
+    "K": ("10001", "10010", "10100", "11000", "10100", "10010", "10001"),
+    "L": ("1000", "1000", "1000", "1000", "1000", "1000", "1111"),
+    "M": ("10001", "11011", "10101", "10101", "10001", "10001", "10001"),
+    "N": ("10001", "11001", "10101", "10011", "10001", "10001", "10001"),
+    "O": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "P": ("11110", "10001", "10001", "11110", "10000", "10000", "10000"),
+    "Q": ("01110", "10001", "10001", "10001", "10101", "10010", "01101"),
+    "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
+    "S": ("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
+    "T": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
+    "U": ("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "V": ("10001", "10001", "10001", "10001", "01010", "01010", "00100"),
+    "W": ("10001", "10001", "10001", "10101", "10101", "11011", "10001"),
+    "X": ("10001", "01010", "00100", "00100", "00100", "01010", "10001"),
+    "Y": ("10001", "10001", "01010", "00100", "00100", "00100", "00100"),
+    "Z": ("11111", "00001", "00010", "00100", "01000", "10000", "11111"),
+    **{str(k): v for k, v in _DIGIT_5X7.items()},
+    ".": ("00", "00", "00", "00", "00", "11", "11"),
+    ",": ("00", "00", "00", "00", "00", "01", "10"),
+    "'": ("1", "1", "0", "0", "0", "0", "0"),
+    ":": ("0", "1", "1", "0", "1", "1", "0"),
+    "-": ("000", "000", "000", "111", "000", "000", "000"),
+    "!": ("1", "1", "1", "1", "0", "0", "1"),
+    "/": ("0001", "0001", "0010", "0010", "0100", "1000", "1000"),
+    "%": ("11001", "11010", "00010", "00100", "01000", "01011", "10011"),
+    "[": ("11", "10", "10", "10", "10", "10", "11"),
+    "]": ("11", "01", "01", "01", "01", "01", "11"),
+    "(": ("01", "10", "10", "10", "10", "10", "01"),
+    ")": ("10", "01", "01", "01", "01", "01", "10"),
+    "&": ("0110", "1001", "1001", "0110", "1001", "1010", "0101"),
+    "+": ("000", "010", "010", "111", "010", "010", "000"),
+    "_": ("0000", "0000", "0000", "0000", "0000", "0000", "1111"),
+    "?": ("0110", "1001", "0001", "0010", "0100", "0000", "0100"),
+    "*": ("000", "101", "010", "111", "010", "101", "000"),
+    "#": ("01010", "11111", "01010", "01010", "11111", "01010", "00000"),
+}
+
+_FONT_4X6: Dict[str, Tuple[str, ...]] = {
+    " ": ("00", "00", "00", "00", "00", "00"),
+    "A": ("0110", "1001", "1001", "1111", "1001", "1001"),
+    "B": ("1110", "1001", "1110", "1001", "1001", "1110"),
+    "C": ("0111", "1000", "1000", "1000", "1000", "0111"),
+    "D": ("1110", "1001", "1001", "1001", "1001", "1110"),
+    "E": ("1111", "1000", "1110", "1000", "1000", "1111"),
+    "F": ("1111", "1000", "1110", "1000", "1000", "1000"),
+    "G": ("0111", "1000", "1011", "1001", "1001", "0111"),
+    "H": ("1001", "1001", "1111", "1001", "1001", "1001"),
+    "I": ("111", "010", "010", "010", "010", "111"),
+    "J": ("0011", "0001", "0001", "1001", "1001", "0110"),
+    "K": ("1001", "1010", "1100", "1010", "1001", "1001"),
+    "L": ("1000", "1000", "1000", "1000", "1000", "1111"),
+    "M": ("10001", "11011", "10101", "10001", "10001", "10001"),
+    "N": ("1001", "1101", "1011", "1001", "1001", "1001"),
+    "O": ("0110", "1001", "1001", "1001", "1001", "0110"),
+    "P": ("1110", "1001", "1110", "1000", "1000", "1000"),
+    "Q": ("0110", "1001", "1001", "1011", "0110", "0001"),
+    "R": ("1110", "1001", "1110", "1010", "1001", "1001"),
+    "S": ("0111", "1000", "0110", "0001", "0001", "1110"),
+    "T": ("111", "010", "010", "010", "010", "010"),
+    "U": ("1001", "1001", "1001", "1001", "1001", "0110"),
+    "V": ("10001", "10001", "10001", "01010", "01010", "00100"),
+    "W": ("10001", "10001", "10001", "10101", "11011", "10001"),
+    "X": ("1001", "1001", "0110", "0110", "1001", "1001"),
+    "Y": ("101", "101", "010", "010", "010", "010"),
+    "Z": ("1111", "0001", "0010", "0100", "1000", "1111"),
+    "0": ("0110", "1001", "1011", "1101", "1001", "0110"),
+    "1": ("010", "110", "010", "010", "010", "111"),
+    "2": ("0110", "1001", "0010", "0100", "1000", "1111"),
+    "3": ("1110", "0001", "0110", "0001", "0001", "1110"),
+    "4": ("1001", "1001", "1111", "0001", "0001", "0001"),
+    "5": ("1111", "1000", "1110", "0001", "0001", "1110"),
+    "6": ("0111", "1000", "1110", "1001", "1001", "0110"),
+    "7": ("1111", "0001", "0010", "0100", "0100", "0100"),
+    "8": ("0110", "1001", "0110", "1001", "1001", "0110"),
+    "9": ("0110", "1001", "1001", "0111", "0001", "1110"),
+    ".": ("0", "0", "0", "0", "0", "1"),
+    ",": ("00", "00", "00", "00", "01", "10"),
+    "'": ("1", "1", "0", "0", "0", "0"),
+    ":": ("0", "1", "0", "0", "1", "0"),
+    "-": ("000", "000", "111", "000", "000", "000"),
+    "!": ("1", "1", "1", "1", "0", "1"),
+    "%": ("101", "001", "010", "010", "100", "101"),
+    "[": ("11", "10", "10", "10", "10", "11"),
+    "]": ("11", "01", "01", "01", "01", "11"),
+    "(": ("01", "10", "10", "10", "10", "01"),
+    ")": ("10", "01", "01", "01", "01", "10"),
+    "&": ("010", "101", "010", "101", "101", "011"),
+    "/": ("001", "001", "010", "010", "100", "100"),
+    "+": ("000", "010", "111", "010", "000", "000"),
+    "_": ("000", "000", "000", "000", "000", "111"),
+    "?": ("110", "001", "010", "010", "000", "010"),
+}
+
 _PRESET_KANJI_FALLBACK: Dict[str, str] = {
     "unlimited_void": "無量",
     "malevolent_shrine": "伏魔",
@@ -50,19 +155,177 @@ _PRESET_KANJI_FALLBACK: Dict[str, str] = {
     "idle_death_gamble": "坐殺",
     "frieren_zoltraak": "葬送",
     "frieren_barrier": "防御",
-    "frieren_flowers": "花畑",
+    "frieren_flowers": "蒼月",
     "frieren_stealth": "魔力",
-    "demon_sun": "日暈",
+    "demon_sun": "神楽",
     "demon_water": "凪",
     "demon_thunder": "霹靂",
     "demon_beast": "獣",
-    "ba_radiance": "聖血",
-    "ba_sanguinary": "黄金",
-    "ba_black_rage": "黒怒",
-    "ba_red_thirst": "紅渇",
-    "ba_mephiston": "死王",
-    "ba_wrath": "業火",
 }
+
+
+def _glyph_table(font: str = "5x7") -> Dict[str, Tuple[str, ...]]:
+    return _FONT_4X6 if font == "4x6" else _FONT_5X7
+
+
+def _measure_px(text: str, font: str = "5x7") -> int:
+    table = _glyph_table(font)
+    s = (text or "").upper()
+    if not s:
+        return 0
+    total = 0
+    for ch in s:
+        glyph = table.get(ch) or table.get(" ")
+        w = len(glyph[0]) if glyph else 3
+        total += w + 1
+    return max(0, total - 1)
+
+
+def _fit_word_safe(text: str, max_px: int, font: str = "5x7") -> str:
+    clean = " ".join((text or "").upper().split())
+    if not clean or _measure_px(clean, font=font) <= max_px:
+        return clean
+    words = clean.split(" ")
+    if len(words) > 1:
+        kept: List[str] = []
+        for w in words:
+            cand = " ".join(kept + [w])
+            if _measure_px(cand, font=font) <= max_px:
+                kept.append(w)
+            else:
+                break
+        if kept:
+            return " ".join(kept)
+    s = clean
+    while len(s) > 1 and _measure_px(s, font=font) > max_px:
+        s = s[:-1].rstrip()
+    return s
+
+
+def _draw_px_text(draw: ImageDraw.ImageDraw, x: int, y: int, text: str, font: str = "5x7", fill: int = 1) -> int:
+    table = _glyph_table(font)
+    cursor_x = int(x)
+    for ch in (text or "").upper():
+        glyph = table.get(ch) or table.get(" ")
+        if not glyph:
+            continue
+        gw = len(glyph[0])
+        for row_idx, row_str in enumerate(glyph):
+            py = int(y) + row_idx
+            if not (0 <= py < OLED_HEIGHT):
+                continue
+            for col_idx, bit in enumerate(row_str):
+                if bit == "1":
+                    px = cursor_x + col_idx
+                    if 0 <= px < OLED_WIDTH:
+                        draw.point((px, py), fill=fill)
+        cursor_x += gw + 1
+    return cursor_x
+
+
+def _draw_kanji_crisp(img_1bit: Image.Image, x: int, y: int, text: str, font_obj: Any, fill: int = 1):
+    """Renders CJK glyphs via grayscale scratch buffer & hard luminance threshold to keep 1-bit strokes crisp."""
+    if not text or font_obj is None:
+        return
+    scratch = Image.new("L", (48, 28), 0)
+    sdraw = ImageDraw.Draw(scratch)
+    sdraw.text((0, 0), text, font=font_obj, fill=255)
+    bbox = scratch.getbbox()
+    if not bbox:
+        return
+    w = min(48, bbox[2] + 1)
+    h = min(28, bbox[3] + 1)
+    for sy in range(h):
+        dy = y + sy
+        if not (0 <= dy < OLED_HEIGHT):
+            continue
+        for sx in range(w):
+            dx = x + sx
+            if 0 <= dx < OLED_WIDTH and scratch.getpixel((sx, sy)) >= 105:
+                img_1bit.putpixel((dx, dy), fill)
+
+
+def _draw_ba_heraldry_badge(
+    draw: ImageDraw.ImageDraw,
+    preset_id: str,
+    cx: int,
+    cy: int,
+    pulse_on: bool = True,
+):
+    """Draws bespoke 1-bit Blood Angels IX Legion heraldry sprites instead of CJK kanji."""
+    drop = (
+        "0001000",
+        "0011100",
+        "0011100",
+        "0111110",
+        "0111110",
+        "1111111",
+        "1110111",
+        "0111110",
+        "0011100",
+    )
+
+    def _blit_drop(dx_center: int, dy_center: int):
+        x0 = dx_center - 3
+        y0 = dy_center - 4
+        for r_i, row_s in enumerate(drop):
+            for c_i, ch in enumerate(row_s):
+                if ch == "1":
+                    draw.point((x0 + c_i, y0 + r_i), fill=1)
+
+    def _wings(wx: int, wy: int):
+        for side in (-1, 1):
+            draw.line((wx + side * 4, wy - 2, wx + side * 14, wy - 7), fill=1)
+            draw.line((wx + side * 5, wy, wx + side * 12, wy - 3), fill=1)
+            draw.line((wx + side * 5, wy + 2, wx + side * 10, wy + 1), fill=1)
+            draw.line((wx + side * 4, wy + 4, wx + side * 8, wy + 4), fill=1)
+
+    if preset_id == "ba_radiance":
+        _wings(cx, cy)
+        _blit_drop(cx, cy + 1)
+        if pulse_on:
+            _draw_star4(draw, cx, cy - 7, r=2, fill=1)
+        else:
+            draw.line((cx - 3, cy - 7, cx + 3, cy - 7), fill=1)
+    elif preset_id == "ba_sanguinary":
+        draw.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), outline=1)
+        _wings(cx, cy + 1)
+        _blit_drop(cx, cy + 1)
+        draw.line((cx - 4, cy - 9, cx, cy - 11), fill=1)
+        draw.line((cx + 4, cy - 9, cx, cy - 11), fill=1)
+    elif preset_id == "ba_black_rage":
+        draw.line((cx - 13, cy - 8, cx + 13, cy + 8), fill=1, width=2)
+        draw.line((cx - 13, cy + 8, cx + 13, cy - 8), fill=1, width=2)
+        draw.rectangle((cx - 4, cy - 5, cx + 4, cy + 5), fill=0)
+        _blit_drop(cx, cy)
+    elif preset_id == "ba_red_thirst":
+        _wings(cx, cy)
+        # Blood Chalice bowl, stem, base + descending drop
+        draw.line((cx - 5, cy - 2, cx + 5, cy - 2), fill=1)
+        draw.polygon([(cx - 4, cy - 1), (cx + 4, cy - 1), (cx + 2, cy + 4), (cx - 2, cy + 4)], fill=1)
+        draw.line((cx, cy + 4, cx, cy + 7), fill=1)
+        draw.line((cx - 4, cy + 8, cx + 4, cy + 8), fill=1)
+        draw.rectangle((cx - 1, cy - 7, cx + 1, cy - 4), fill=1)
+        draw.point((cx, cy - 8), fill=1)
+    elif preset_id == "ba_mephiston":
+        # Librarius horned hood & psychic diamond
+        draw.arc((cx - 6, cy - 5, cx + 6, cy + 7), 180, 360, fill=1)
+        draw.line((cx - 6, cy + 1, cx - 10, cy - 7), fill=1)
+        draw.line((cx + 6, cy + 1, cx + 10, cy - 7), fill=1)
+        draw.polygon([(cx, cy - 4), (cx + 4, cy + 1), (cx, cy + 6), (cx - 4, cy + 1)], outline=1)
+        draw.point((cx, cy + 1), fill=1)
+        if pulse_on:
+            draw.line((cx - 13, cy + 2, cx - 8, cy + 4), fill=1)
+            draw.line((cx + 13, cy + 2, cx + 8, cy + 4), fill=1)
+    else:  # ba_wrath (Baal Predator cannons + promethium flame)
+        draw.rectangle((cx - 11, cy + 3, cx + 11, cy + 8), outline=1)
+        draw.line((cx - 12, cy + 5, cx - 7, cy + 5), fill=1)
+        draw.line((cx + 7, cy + 5, cx + 12, cy + 5), fill=1)
+        draw.line((cx - 4, cy + 2, cx - 4, cy - 5), fill=1)
+        draw.line((cx - 2, cy + 2, cx - 2, cy - 6), fill=1)
+        draw.polygon([(cx + 1, cy + 2), (cx + 5, cy - 7), (cx + 8, cy + 2)], fill=1)
+        if pulse_on:
+            _draw_star4(draw, cx - 3, cy - 8, r=2, fill=1)
 
 
 def _load_first_font(paths: List[str], size: int) -> Any:
@@ -130,7 +393,9 @@ def _pack_crisp_640(img: Image.Image, invert: bool = False) -> List[int]:
 
 
 def _extract_kanji_pair(kanji: str, preset_id: str = "") -> str:
-    clean = "".join(ch for ch in (kanji or "") if not ch.isascii() and ch.strip())
+    if str(preset_id or "").startswith("ba_"):
+        return ""
+    clean = "".join(ch for ch in (kanji or "") if "\u4e00" <= ch <= "\u9fff")
     if len(clean) >= 2:
         return clean[:2]
     if clean:
@@ -211,33 +476,36 @@ def _draw_oled_header_and_seal(
     header_text: str,
     kanji_pair: str = "",
     pulse_on: bool = True,
+    preset_id: str = "",
 ):
-    """Draws the inverted 128x14 header bar, outer border, and optional right-side Kanji seal box."""
-    f_title, _, f_kanji = _get_oled_fonts()
+    """Draws the inverted 128x13 header bar, outer border, and right-side Kanji or Blood Angels heraldry box."""
+    _, _, f_kanji = _get_oled_fonts()
     draw = ImageDraw.Draw(img)
-    draw.rectangle((0, 0, 127, 13), fill=1)
-    clean_hdr = header_text.upper().strip()
-    while len(clean_hdr) > 1 and draw.textlength(clean_hdr, font=f_title) > 114:
-        clean_hdr = clean_hdr[:-1].rstrip()
-    draw.text((3, 1), clean_hdr, font=f_title, fill=0)
+    draw.rectangle((0, 0, 127, 12), fill=1)
+    clean_hdr = _fit_word_safe(header_text.upper(), 115, font="5x7")
+    _draw_px_text(draw, 3, 3, clean_hdr, font="5x7", fill=0)
     if pulse_on:
-        draw.rectangle((120, 4, 124, 8), fill=0)
+        draw.rectangle((121, 4, 124, 7), fill=0)
     else:
-        draw.rectangle((120, 4, 124, 8), outline=0)
+        draw.rectangle((121, 4, 124, 7), outline=0)
 
-    if kanji_pair:
-        draw.rectangle((86, 14, 127, 39), fill=0)
-        draw.line((86, 14, 86, 39), fill=1)
-        draw.line((88, 14, 88, 39), fill=1)
-        draw.text((94, 19), kanji_pair[:2], font=f_kanji, fill=1)
+    is_ba = str(preset_id or "").startswith("ba_")
+    if is_ba or kanji_pair:
+        draw.rectangle((86, 13, 127, 39), fill=0)
+        draw.line((86, 13, 86, 39), fill=1)
+        draw.line((88, 13, 88, 39), fill=1)
+        if is_ba:
+            _draw_ba_heraldry_badge(draw, preset_id, 108, 26, pulse_on=pulse_on)
+        else:
+            _draw_kanji_crisp(img, 93, 18, kanji_pair[:2], f_kanji, fill=1)
 
     draw.rectangle((0, 0, 127, 39), outline=1)
 
 
-def _draw_title_cutin(title: str, kanji: str, t: float) -> List[int]:
+def _draw_title_cutin(title: str, kanji: str, t: float, preset_id: str = "") -> List[int]:
     """Razor-sharp 1-bit title cut-in card (t in [0.0, 0.85s])."""
-    f_title, f_sub, _ = _get_oled_fonts()
-    f_kanji_lg = _OLED_FONTS.get("kanji_lg", f_title)
+    _, _, _ = _get_oled_fonts()
+    f_kanji_lg = _OLED_FONTS.get("kanji_lg")
     img = Image.new("1", (128, 40), 0)
     draw = ImageDraw.Draw(img)
 
@@ -254,6 +522,7 @@ def _draw_title_cutin(title: str, kanji: str, t: float) -> List[int]:
     draw.rectangle((0, cy - band_h, 127, cy + band_h), fill=1)
     draw.rectangle((0, cy - band_h + 2, 127, cy + band_h - 2), fill=0)
 
+    is_ba = str(preset_id or "").startswith("ba_")
     if open_frac >= 0.7:
         raw_up = title.upper().replace(":", " ").strip()
         if "(" in raw_up:
@@ -265,25 +534,30 @@ def _draw_title_cutin(title: str, kanji: str, t: float) -> List[int]:
             line1_raw = words[0] if words else raw_up
             line2_raw = " ".join(words[1:]) if len(words) > 1 else ""
 
-        def _fit_px(text_s: str, font_obj: Any, max_px: int) -> str:
-            s = text_s.strip()
-            while len(s) > 1 and draw.textlength(s, font=font_obj) > max_px:
-                s = s[:-1].rstrip()
-            return s
-
-        if kanji:
-            draw.text((6, 10), kanji[:2], font=f_kanji_lg, fill=1)
+        if is_ba or kanji:
+            if is_ba:
+                _draw_ba_heraldry_badge(draw, preset_id, 22, 20, pulse_on=True)
+            else:
+                _draw_kanji_crisp(img, 6, 10, kanji[:2], f_kanji_lg, fill=1)
             draw.line((44, 7, 44, 32), fill=1)
             draw.line((46, 9, 46, 30), fill=1)
-            line1 = _fit_px(line1_raw, f_sub, 76)
-            line2 = _fit_px(line2_raw, f_sub, 76) if line2_raw else ""
-            if line2:
-                draw.text((50, 9), line1, font=f_sub, fill=1)
-                draw.text((50, 20), line2, font=f_sub, fill=1)
+            if line2_raw:
+                l1 = _fit_word_safe(line1_raw, 76, font="4x6")
+                l2 = _fit_word_safe(line2_raw, 76, font="4x6")
+                _draw_px_text(draw, 50, 12, l1, font="4x6", fill=1)
+                _draw_px_text(draw, 50, 22, l2, font="4x6", fill=1)
             else:
-                draw.text((50, 14), _fit_px(line1_raw, f_title, 76), font=f_title, fill=1)
+                l1 = _fit_word_safe(line1_raw, 76, font="5x7")
+                _draw_px_text(draw, 50, 16, l1, font="5x7", fill=1)
         else:
-            draw.text((10, 14), _fit_px(raw_up, f_title, 108), font=f_title, fill=1)
+            l1 = _fit_word_safe(raw_up, 110, font="5x7")
+            if _measure_px(raw_up, font="5x7") <= 110:
+                tx = max(6, (128 - _measure_px(l1, font="5x7")) // 2)
+                _draw_px_text(draw, tx, 16, l1, font="5x7", fill=1)
+            else:
+                _draw_px_text(draw, 10, 12, _fit_word_safe(line1_raw, 108, font="4x6"), font="4x6", fill=1)
+                if line2_raw:
+                    _draw_px_text(draw, 10, 22, _fit_word_safe(line2_raw, 108, font="4x6"), font="4x6", fill=1)
 
     invert = (0.18 <= t <= 0.25)
     return _pack_crisp_640(img, invert=invert)
@@ -297,28 +571,43 @@ def render_oled_domain_seal(
     preset_id: str = "",
     pulse_on: bool = True,
 ) -> List[int]:
-    """Renders a pixel-crisp technical domain seal with inverted title bar & Kanji seal."""
-    _, f_sub, _ = _get_oled_fonts()
+    """Renders a pixel-crisp technical domain seal with inverted title bar & right-side seal/heraldry."""
     img = Image.new("1", (128, 40), color=0)
     draw = ImageDraw.Draw(img)
-    draw.text((5, 15), subtitle[:14], font=f_sub, fill=1)
-    badge_line = extra.upper()[:14] if extra else "DOMAIN ACTIVE"
-    draw.text((5, 25), badge_line, font=f_sub, fill=1)
-    for seg in range(7):
-        sx = 5 + seg * 11
+
+    kanji_pair = _extract_kanji_pair(kanji, preset_id)
+    has_right_box = bool(kanji_pair or str(preset_id or "").startswith("ba_"))
+    max_body_px = 80 if has_right_box else 120
+
+    sub_clean = _fit_word_safe((subtitle or "").upper(), max_body_px, font="4x6")
+    badge_raw = (extra or "DOMAIN ACTIVE").upper()
+    badge_clean = _fit_word_safe(badge_raw, max_body_px, font="4x6")
+
+    _draw_px_text(draw, 4, 16, sub_clean, font="4x6", fill=1)
+    _draw_px_text(draw, 4, 24, badge_clean, font="4x6", fill=1)
+
+    seg_count = 7 if has_right_box else 10
+    for seg in range(seg_count):
+        sx = 4 + seg * 11
         lit = ((seg % 2 == 0) == pulse_on)
         if lit:
-            draw.rectangle((sx, 36, sx + 7, 37), fill=1)
+            draw.rectangle((sx, 34, sx + 7, 35), fill=1)
         else:
-            draw.point((sx + 3, 36), fill=1)
-    kanji_pair = _extract_kanji_pair(kanji, preset_id)
-    _draw_oled_header_and_seal(img, title, kanji_pair=kanji_pair, pulse_on=pulse_on)
+            draw.point((sx + 3, 34), fill=1)
+
+    _draw_oled_header_and_seal(
+        img,
+        title,
+        kanji_pair=kanji_pair,
+        pulse_on=pulse_on,
+        preset_id=preset_id,
+    )
     return pack_1bit_bitmap_640(img)
 
 
 def render_oled_slot_reel(r1: int, r2: int, r3: int, is_jackpot: bool = False, t: float = 0.0) -> List[int]:
     """Renders an ultra-crisp 1-bit pachinko slot machine with custom arcade pixel numerals."""
-    f_title, _, f_kanji = _get_oled_fonts()
+    _, _, f_kanji = _get_oled_fonts()
     img = Image.new("1", (128, 40), color=0)
     draw = ImageDraw.Draw(img)
 
@@ -347,12 +636,12 @@ def render_oled_slot_reel(r1: int, r2: int, r3: int, is_jackpot: bool = False, t
 
     if is_jackpot:
         draw.rectangle((101, 6, 124, 33), fill=1, outline=1)
-        draw.text((104, 8), "777", font=f_title, fill=0)
+        _draw_px_text(draw, 104, 9, "777", font="5x7", fill=0)
         draw.line((103, 19, 122, 19), fill=0)
-        draw.text((103, 21), "FVR", font=f_title, fill=0)
+        _draw_px_text(draw, 105, 22, "FVR", font="5x7", fill=0)
     else:
         draw.rectangle((101, 6, 124, 33), fill=0, outline=1)
-        draw.text((106, 12), "坐", font=f_kanji, fill=1)
+        _draw_kanji_crisp(img, 106, 12, "坐", f_kanji, fill=1)
         _draw_star4(draw, 105, 10, r=1, fill=1)
         _draw_star4(draw, 120, 29, r=1, fill=1)
 
@@ -561,14 +850,13 @@ def render_oled_hinokami(t: float, header: str = "HINOKAMI", kanji_pair: str = "
 
 def render_oled_eq_bars(peaks: List[float], label: str = "AUDIO SYNC", t: float = 0.0) -> List[int]:
     """Crisp 16-band audio spectrum visualizer for OLED 128x40."""
-    _, f_sub, _ = _get_oled_fonts()
     img = Image.new("1", (128, 40), color=0)
     draw = ImageDraw.Draw(img)
 
-    # Top title rail
+    # Top title rail (11px tall, 7px crisp pixel font vertically centered at y=2)
     draw.rectangle((0, 0, 127, 10), fill=1)
-    clean = (label or "AUDIO SYNC").upper()[:15]
-    draw.text((3, 0), clean, font=f_sub, fill=0)
+    clean = _fit_word_safe((label or "AUDIO SYNC").upper(), 114, font="5x7")
+    _draw_px_text(draw, 3, 2, clean, font="5x7", fill=0)
     pulse = int(t * 8) % 2
     if pulse == 0:
         draw.rectangle((120, 3, 124, 7), fill=0)
@@ -591,7 +879,6 @@ def render_oled_eq_bars(peaks: List[float], label: str = "AUDIO SYNC", t: float 
 
 def render_oled_rig_telemetry(stats: Dict[str, Any], t: float = 0.0) -> List[int]:
     """Generic multi-rig telemetry OLED display (no hardcoded CPU/GPU branding)."""
-    _, f_sub, _ = _get_oled_fonts()
     img = Image.new("1", (128, 40), color=0)
     draw = ImageDraw.Draw(img)
 
@@ -611,13 +898,13 @@ def render_oled_rig_telemetry(stats: Dict[str, Any], t: float = 0.0) -> List[int
 
     # Header bar
     draw.rectangle((0, 0, 127, 10), fill=1)
-    draw.text((2, 0), "RIG TELEMETRY", font=f_sub, fill=0)
+    _draw_px_text(draw, 3, 2, "RIG TELEMETRY", font="5x7", fill=0)
     if int(t * 2) % 2 == 0:
-        draw.rectangle((121, 3, 124, 6), fill=0)
+        draw.rectangle((121, 3, 124, 7), fill=0)
 
-    # Metrics row
-    draw.text((3, 12), f"CPU {int(round(cpu_load)):>2d}% {cpu_t_str}", font=f_sub, fill=1)
-    draw.text((68, 12), f"GPU {int(round(gpu_load)):>2d}% {gpu_t_str}", font=f_sub, fill=1)
+    # Metrics row (crisp 4x6 pixel glyphs)
+    _draw_px_text(draw, 3, 13, f"CPU {int(round(cpu_load)):d}% {cpu_t_str}", font="4x6", fill=1)
+    _draw_px_text(draw, 68, 13, f"GPU {int(round(gpu_load)):d}% {gpu_t_str}", font="4x6", fill=1)
 
     # Sparkline history for CPU & GPU load (bottom 15px split left/right)
     cpu_hist = list(history.get("cpu_load", [cpu_load]))[-28:]
@@ -654,7 +941,7 @@ def render_oled_action_frame(preset_id: str, t: float, include_cutin: bool = Fal
     kanji_pair = _extract_kanji_pair(preset.get("kanji", ""), preset_id)
 
     if include_cutin and 0.0 <= t < 0.85:
-        return _draw_title_cutin(full_title, kanji_pair, t)
+        return _draw_title_cutin(full_title, kanji_pair, t, preset_id=preset_id)
 
     # =========================================================================
     # JUJUTSU KAISEN (8)
@@ -1062,14 +1349,13 @@ def render_oled_action_frame(preset_id: str, t: float, include_cutin: bool = Fal
         return _pack_crisp_640(img)
 
     if preset_id == "frieren_stealth":
-        _, f_sub, _ = _get_oled_fonts()
         img = Image.new("1", (128, 40), color=0)
         draw = ImageDraw.Draw(img)
-        draw.rectangle((0, 0, 127, 12), fill=1)
-        draw.text((3, 1), "MANA 0.0%", font=f_sub, fill=0)
+        draw.rectangle((0, 0, 127, 11), fill=1)
+        _draw_px_text(draw, 3, 3, "MANA 0.0%", font="4x6", fill=0)
         tag = "[CONCEALED]"
-        tag_w = int(draw.textlength(tag, font=f_sub))
-        draw.text((125 - tag_w, 1), tag, font=f_sub, fill=0)
+        tag_w = _measure_px(tag, font="4x6")
+        _draw_px_text(draw, 125 - tag_w, 3, tag, font="4x6", fill=0)
 
         for gx in range(8, 124, 12):
             draw.line((gx, 14, gx, 15), fill=1)

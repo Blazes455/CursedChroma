@@ -6,6 +6,8 @@ from app.jjk_standalone.oled_renderer import (
     OLED_BYTES,
     OLED_HEIGHT,
     OLED_WIDTH,
+    _extract_kanji_pair,
+    _fit_word_safe,
     pack_1bit_bitmap_640,
     render_oled_action_frame,
     render_oled_domain_seal,
@@ -35,8 +37,8 @@ class TestOledBitmapStreamer(unittest.TestCase):
             cutin = render_oled_action_frame(pid, t=0.28, include_cutin=True)
             seal = render_oled_domain_seal(
                 preset["name"],
-                preset["character"],
-                preset.get("badge", ""),
+                preset.get("oled_subtitle") or preset["character"],
+                preset.get("oled_badge") or preset.get("badge", ""),
                 preset.get("kanji", ""),
                 preset_id=pid,
                 pulse_on=True,
@@ -74,6 +76,29 @@ class TestOledBitmapStreamer(unittest.TestCase):
         )
         self.assertEqual(len(tel_frame), OLED_BYTES)
         self.assertGreater(sum(tel_frame), 0)
+
+    def test_blood_angels_heraldry_and_word_safe_fitting(self):
+        ba_ids = ("ba_radiance", "ba_sanguinary", "ba_black_rage", "ba_red_thirst", "ba_mephiston", "ba_wrath")
+        seals = set()
+        for pid in ba_ids:
+            self.assertEqual(_extract_kanji_pair("聖血天使", pid), "")
+            p = JJK_PRESETS[pid]
+            seal = render_oled_domain_seal(
+                p["name"],
+                p.get("oled_subtitle") or p["character"],
+                p.get("oled_badge") or p["badge"],
+                p.get("kanji", ""),
+                preset_id=pid,
+                pulse_on=True,
+            )
+            cutin = render_oled_action_frame(pid, t=0.45, include_cutin=True)
+            self.assertGreater(sum(cutin), 0)
+            seals.add(tuple(seal))
+        self.assertEqual(len(seals), len(ba_ids))
+
+        # Word-safe fitting never leaves a trailing truncated single word when whole words fit
+        fitted = _fit_word_safe("CHIEF LIBRARIAN MEPHISTON", 80, font="4x6")
+        self.assertEqual(fitted, "CHIEF LIBRARIAN")
 
 
 if __name__ == "__main__":
