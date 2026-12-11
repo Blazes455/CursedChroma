@@ -1,0 +1,48 @@
+{
+  "backends": {
+    "openrgb": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 6742,
+      "auto_launch": true,
+      "exe_path": "",
+      "default_mode": "auto",
+      "reconnect_interval_sec": 5.0
+    },
+    "steelseries": {
+      "enabled": true,
+      "core_props_path": "",
+      "address": "",
+      "keyboard_enabled": true,
+      "mouse_enabled": true,
+      "oled_enabled": "auto",
+      "heartbeat_interval_sec": 15.0
+    }
+  },
+  "telemetry": {
+    "enabled": true,
+    "lhm_dll_path": "",
+    "poll_interval_ms": 500,
+    "sensor_source": "auto",
+    "thermal_low": 40.0,
+    "thermal_mid": 65.0,
+    "thermal_high": 80.0,
+    "hardware_labels": {
+      "cpu_name": "",
+      "gpu_name": "",
+      "motherboard_name": "",
+      "cooler_name": ""
+    }
+  },
+  "audio_reactive": {
+    "device_id": "default",
+    "sensitivity": 1.0,
+    "decay": 0.86
+  },
+  "device_overrides": {},
+  "ui": {
+    "close_to_tray": true,
+    "window_geometry": null,
+    "accent_sync": true
+  }
+}

@@ -1,0 +1,22 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+
+# Packaging & local runtime data
+build/
+dist/
+*.spec.bak
+data/
+*.tmp
+cursed_chroma_bundle*.json
+gemini_api_key.txt
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

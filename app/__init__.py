@@ -1,0 +1,1 @@
+"""CursedChroma application package."""

@@ -1,0 +1,1 @@
+"""CursedChroma backend package."""
